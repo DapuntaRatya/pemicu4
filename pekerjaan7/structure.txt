@@ -1,0 +1,33 @@
+A. Topik: Manajemen Pelayanan Warga
+A.1. Transaksi Pengajuan Permohonan Surat oleh Warga
+Deskripsi dan Tujuan Transaksi
+Menjamin integritas data dan konsistensi status permohonan surat.
+Mencegah duplikasi permohonan aktif untuk satu NIK.
+Memastikan semua data yang terlibat (warga, staff, jenis surat) valid.
+Menerapkan prinsip ACID dan level isolasi SERIALIZABLE untuk menghindari race condition ketika ada lebih dari satu pengguna mengakses sistem secara bersamaan.
+
+
+B. Topik: Manajemen Pendataan Penduduk
+B.1. Transaksi Menambahkan Warga Baru
+Deskripsi dan Tujuan Transaksi
+Menjaga integritas data penduduk.
+Menjamin bahwa NIK tidak duplikat.
+Memastikan bahwa no_kk keluarga ada di sistem.
+Memastikan referensi ke pekerjaan dan pendidikan hanya dimasukkan jika valid.
+Menerapkan prinsip ACID dan isolasi transaksi SERIALIZABLE agar transaksi ini konsisten dan aman secara bersamaan.
+
+
+C. Topik: Pengaduan Masyarakat
+C.1. Transaksi Menambahkan Pengaduan dari Warga
+Deskripsi dan Tujuan Transaksi
+Mencatat laporan pengaduan secara resmi dan konsisten.
+Menjamin integritas data melalui validasi NIK.
+Menyimpan status awal pengaduan sebagai "menunggu".
+Menerapkan prinsip ACID dan isolasi SERIALIZABLE untuk mencegah konflik antar pengaduan saat paralel.
+
+C.2. Transaksi Menambahkan Tanggapan Pengaduan
+Deskripsi dan Tujuan Transaksi
+Menyimpan tanggapan yang diberikan oleh petugas secara aman.
+Menandai pengaduan sebagai sedang dalam proses atau telah ditindaklanjuti.
+Menjamin keabsahan relasi antara tanggapan dan pengaduan.
+Menjaga konsistensi antar entitas (pengaduan, tanggapan, staff) melalui transaksi atomik.
